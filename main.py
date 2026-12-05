@@ -29,6 +29,10 @@ def main():
         raise SystemExit("text must not be only whitespace")
     if "$" not in text:
         raise SystemExit("entry must name a concrete price level")
+    if "\n" in text.strip():
+        raise SystemExit("entry must be a single line")
+    if "Monday" not in text and "week" not in text.lower():
+        raise SystemExit("entry must name a timeframe")
     outdir = resolve_output_dir()
     os.makedirs(outdir, exist_ok=True)
     dst = os.path.join(outdir, "entry.txt")
